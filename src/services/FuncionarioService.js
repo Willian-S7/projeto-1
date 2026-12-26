@@ -6,29 +6,33 @@ let proximoId = 1;
 export function criarFuncionario(inputFuncionario) {
 
     if (!inputFuncionario.nome?.trim()) {
-        throw new Error("Nome inválido");
+        const erro = new Error("Nome inválido");
+        erro.status = 400;
+        throw erro;
     }
 
     if (!inputFuncionario.email?.trim()) {
-        throw new Error("E-mail inválido");
+        const erro = new Error("Nome inválido");
+        erro.status = 400;
+        throw erro;
     }
 
     if(!inputFuncionario.departamento?.trim()){
-            throw new Error("Departamento inválido");
+        const erro = new Error("Departamento inválido");
+        erro.status = 400;
+        throw erro;
     }
 
-    const duplicidade = buscarPorEmail(inputFuncionario.email);
-
+    
     if (buscarPorEmail(inputFuncionario.email)) {
-        throw new Error("E-mail já cadastrado");
+        const erro = new Error("E-mail já cadastrado");
+        erro.status = 409;
+        throw erro;
     }
-
-    if(duplicidade && duplicidade.id !== id) {
-        throw new Error("email já cadastrado");
-    }
-
     if(!Number.isFinite(inputFuncionario.salario) || inputFuncionario.salario <= 0) {
-        throw new Error("salario não pode ser negativo ou zero");
+        const erro = new Error("salario não pode ser negativo ou zero");
+        erro.status = 400;
+        throw erro;
     }
     
     const funcionario = new Funcionario(proximoId++, inputFuncionario.nome, inputFuncionario.email, inputFuncionario.departamento, inputFuncionario.salario, true);
@@ -39,19 +43,29 @@ export function criarFuncionario(inputFuncionario) {
 export function editarFuncionario(id, inputFuncionario) {
 
     if (!inputFuncionario.nome?.trim()) {
-        throw new Error("Nome inválido");
+        const erro = new Error("Nome inválido");
+        erro.status = 400;
+        throw erro;
     }
 
     if(buscarPorEmail(inputFuncionario.email)) {
-        throw new Error("email já cadastrado");
+        const erro = new Error("E-mail já cadastrado");
+        erro.status = 409;
+        throw erro;
     }
 
-    if(inputFuncionario.departamento?.trim()){
-        throw new Error("Departamento inválido");
+    const duplicidade = buscarPorEmail(inputFuncionario.email);
+
+    if(duplicidade && duplicidade.id !== id) {
+        const erro = new Error("E-mail já cadastrado");
+        erro.status = 409;
+        throw erro;
     }
 
     if(!Number.isFinite(inputFuncionario.salario) || inputFuncionario.salario <= 0) {
-        throw new Error("salario não pode ser negativo ou zero");
+        const erro = new Error("salario não pode ser negativo ou zero");
+        erro.status = 400;
+        throw erro;
     }
 
     const funcionario = buscarPorId(id);
@@ -61,11 +75,15 @@ export function editarFuncionario(id, inputFuncionario) {
     }
 
     if (!inputFuncionario.email?.trim()) {
-        throw new Error("E-mail inválido");
+        const erro = new Error("E-mail inválido");
+        erro.status = 400;
+        throw erro;
     }
 
     if (!inputFuncionario.departamento?.trim()) {
-        throw new Error("Departamento inválido");
+        const erro = new Error("Departamento inválido");
+        erro.status = 400;
+        throw erro;
     }
 
     funcionario.nome = inputFuncionario.nome;
@@ -89,14 +107,18 @@ export const desativarFuncionario = (id) => {
     const funcionario = buscarPorId(id);
 
     if (!funcionario) {
-        throw new Error("Funcionário não encontrado");
+        const erro = new Error("Funcionário não encontrado");
+        erro.status = 404;
+        throw erro;
     }
 
     if(!funcionario.ativo){
-        throw new Error("funcionario já inativo");
+        const erro = new Error("Funcionário inativo");
+        erro.status = 409;
+        throw erro;
     }
 
-    funcionario.desativarFuncionario();
+    funcionario.desativar();
     return funcionario;
 }
 
@@ -104,14 +126,18 @@ export const ativarFuncionario = (id) => {
     const funcionario = buscarPorId(id);
 
     if (!funcionario) {
-        throw new Error("Funcionário não encontrado");
+        const erro = new Error("Funcionário não encontrado");
+        erro.status = 404;
+        throw erro;
     }
 
     if(funcionario.ativo){
-        throw new Error("funcionario já ativo");
+        const erro = new Error("Funcionário ja ativo");
+        erro.status = 409;
+        throw erro;
     }
 
-    funcionario.ativarFuncionario();
+    funcionario.ativar();
     return funcionario;
 }
 
