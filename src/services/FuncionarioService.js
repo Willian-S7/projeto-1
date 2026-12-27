@@ -1,5 +1,5 @@
 import { Funcionario } from "../models/Funcionario.js";
-import { buscarPorEmail, buscarPorId, deletar, listar, salvar } from "../repositories/funcionarioRepository.js";
+import { buscarPorEmail, buscarPorId, deletar, listar, salvar } from "../repositories/FuncionarioRepository.js";
 
 let proximoId = 1;
 
