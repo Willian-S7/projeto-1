@@ -38,4 +38,15 @@ export class Funcionario {
    desativar() {
       this.#ativo = false;
    }
+
+   toJSON() {
+      return {
+      id: this.#id,
+      nome: this.#nome,
+      email: this.#email,
+      departamento: this.#departamento,
+      salario: this.#salario,
+      ativo: this.#ativo
+      };
+   }
 }
