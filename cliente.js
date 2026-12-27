@@ -74,3 +74,31 @@ async function desativarFuncionario(id) {
 }
 
 const desativado = await desativarFuncionario(5);
+
+async function editarFuncionario(id, funcionario) {
+    const resposta = await fetch(`${URL}/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(funcionario)
+    });
+
+    const dados = await resposta.json();
+
+    if(!resposta.ok) {
+        throw new Error(dados.mensagem);
+    }
+
+    return dados;
+}
+
+
+const attFuncionario = {
+    nome: "Ricardo",
+    email: "ricador@email.com",
+    departamento: "TI",
+    salario: 5000
+};
+
+editarFuncionario(5, attFuncionario);
